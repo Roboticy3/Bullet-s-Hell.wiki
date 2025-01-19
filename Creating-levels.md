@@ -2,6 +2,8 @@ Bullet's Hell has a few custom assets to assist in the creation of levels. They 
 
 # How to make a level
 
+For a very, _very_ quick level, duplicate Scenes/example.tscn, open it and press F6. If you want to know at all about what just happened, read the rest of the article.
+
 ## The very basics
 
 Create a new 2D scene, then drag Scenes/Player/player_wrapper.tscn into the editor window, and click "Play Selected Scene" in the top right or press F6. The game will launch and you will be controlling a bullet. He is moving, but there's no frame of reference yet.

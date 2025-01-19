@@ -37,5 +37,8 @@ Some obstacle types already have configured materials. Right click on the materi
 
 And that's it! This guide isn't going to cover making new materials, which can be pretty time consuming. But if you edit the properties of the ObstacleParams or Materials resources loaded by your polygon, you can change the behavior of existing materials globally.
 
+## In conclusion
+
+This is a pretty rough project so far. Practice getting the flow down for creating new obstacles and try to create something fun to navigate.
 
 

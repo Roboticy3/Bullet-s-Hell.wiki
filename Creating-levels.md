@@ -1,0 +1,41 @@
+Bullet's Hell has a few custom assets to assist in the creation of levels. They will be listed here.
+
+# How to make a level
+
+## The very basics
+
+Create a new 2D scene, then drag Scenes/Player/player_wrapper.tscn into the editor window, and click "Play Selected Scene" in the top right or press F6. The game will launch and you will be controlling a bullet. He is moving, but there's no frame of reference yet.
+
+## Obstacles
+
+Drag Scenes/Damage Model/damage_model_canvas.tscn into the scene. Nothing will appear to happen. This new node controls the logic for the path of destruction left by the player, so it won't do anything until we add some obstacles and start playing.
+
+Then, right click in the scene tree to add a Node2D and name it something like "ObstacleViewParent", then give it the script Scripts/Obstacle/ObstacleViewParent.gd.
+
+Finally, drag Scenes/Obstacles/wood_polygon.tscn under the new Node2D.
+
+That's it! You now have an obstacle made of wood.
+
+## Editing Obstacles
+
+Ok, but what if I don't want it to be a square? What if I want cinder blocks? As long as the necessary resources exist for a given type of Obstacle, you can change a lot just from editing the properties of the new wood_polygon instance you just added to the scene (should be called Polygon2D... something)
+
+### Shape
+Select the Polygon2D and look at the bar at the top of the editor viewport.
+![Screenshot 2025-01-19 144254](https://github.com/user-attachments/assets/a1fb2939-164a-4a41-906e-ed6778c2c398)
+
+As long as you have the cursor on the top left selected (purple arrow), you can select any of the 3 Polygon2D editing tools (red arrow) that show up whenever you select a polygon node. Use the blue tool to manipulate points and add points to edges, changing the shape of the obstacle.
+
+### Properties
+With the polygon selected, look at the inspector panel on the right. If the polygon is an instance of wood_polygon.tscn, it will have a property at the top of the inspector called "params" set to ObstacleParams/Wood.tscn. This determines what will happen to the player when they touch this obstacle. So, you can change it out for other resources, or even make new ones (right click in the file browser -> create resource -> type in "ObstacleParams" in the search bar). However, this won't change the look of the obstacle.
+
+The polygon also has two drop down boxes further down the inspector panel: Texture and Material. The Texture box determines how textures should be scaled and positioned on this polygon, while the Material section contains more complex data about how it should look. 
+
+If the texture looks too large or too small, change the Scale parameter under the Texture drop-down.
+
+Some obstacle types already have configured materials. Right click on the material under the Material drop-down in the polygon's inspector to load a different material. For example, if you changed the params to ObstacleParams/Cinderblock.tscn, there should be a matching resource called Materials/Cinderblock.tscn.
+
+And that's it! This guide isn't going to cover making new materials, which can be pretty time consuming. But if you edit the properties of the ObstacleParams or Materials resources loaded by your polygon, you can change the behavior of existing materials globally.
+
+
+

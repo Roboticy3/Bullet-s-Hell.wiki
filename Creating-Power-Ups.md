@@ -13,6 +13,8 @@ If you play the level and try to enter the area, either you see the same behavio
 Add a script to the root node of your power up scene. Save the script in Scripts/Power Up. Give it a "player" field of type Bullet. Then, in _ready, check that the parent is a bullet and set the player field to it.
 
 ```
+extends Node
+
 var player:Bullet
 
 func _ready():
@@ -29,6 +31,8 @@ If the power up is loaded onto a node that is not underneath the player, it will
 After that _ready call, you have access to the player and all of their state via `player.state`. Here is a power up that should make the player immune to obstacles.
 
 ```
+extends Node
+
 var player:Bullet
 
 func _ready():
@@ -53,6 +57,8 @@ This will prevent the player from modifying their drag while drag_lock is set to
 Now, our power up script can look like this:
 
 ```
+extends Node
+
 var player:Bullet
 
 func _ready():
@@ -78,6 +84,8 @@ We're basically "borrowing" the drag properties of the player's state. If anothe
 Most power ups shouldn't last forever, so lets extend our ready function to add some timing to the power up.
 
 ```
+extends Node
+
 var player:Bullet
 
 func _ready():

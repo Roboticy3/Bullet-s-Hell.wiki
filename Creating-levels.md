@@ -39,6 +39,10 @@ Some obstacle types already have configured materials. Right click on the materi
 
 And that's it! This guide isn't going to cover making new materials, which can be pretty time consuming. But if you edit the properties of the ObstacleParams or Materials resources loaded by your polygon, you can change the behavior of existing materials globally.
 
+## Power Ups
+
+To add power ups to a level, go to Scenes/Power Up Trigger and place a scene labeled with the right power up (e.g. speed_boost_trigger.tscn for a speed boost) into the level. From here, you can use the inspector panel and the editor tools to move, scale, rotate, and change the shape of the trigger zone, and you can also enable editable children on the trigger to change its look and contents.
+
 ## In conclusion
 
 This is a pretty rough project so far. Practice getting the flow down for creating new obstacles and try to create something fun to navigate.

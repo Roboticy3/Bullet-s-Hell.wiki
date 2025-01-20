@@ -10,7 +10,7 @@ If you play the level and try to enter the area, either you see the same behavio
 
 # Giving the Power Up behavior.
 
-Add a script to the root node of your power up scene. Save the script in Scripts/Power Up. Give it a "player" field of type Bullet. Then, in _ready, check that the parent is a bullet and set the player field to it.
+Add a script (or replace the existing script) on the root node of your power up scene. Save the script in Scripts/Power Up. Give it a "player" field of type Bullet. Then, in _ready, check that the parent is a bullet and set the player field to it.
 
 ```
 extends Node

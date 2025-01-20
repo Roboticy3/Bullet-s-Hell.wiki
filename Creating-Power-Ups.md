@@ -88,6 +88,8 @@ extends Node
 
 var player:Bullet
 
+const TIME := 4.0
+
 func _ready():
     var p = get_parent()
     if (p is Bullet):

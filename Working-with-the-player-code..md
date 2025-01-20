@@ -72,5 +72,7 @@ With this new, still not terribly scientific function, the "speed" as far as the
 
 Now, we have to feed whatever we want the max speed to be to all the users of this function. In the case of Bullet.gd, that means replacing `state.update_speed(delta)` with `state.update_speed(delta, INITIAL_SPEED)`, but if another script is using the function, there may be a different top speed in mind for that case. It's ok if the drag isn't totally consistent, just as long as it feels less... gluey.
 
+For consistency, it might be better to give the max_speed argument a default value, maybe the speed of a typical speed boost, then scale everything off of that.
+
 Make sure to set Air.tres back to a reasonable drag coefficient, then press play and the player should glide along much more nicely. I'll probably integrate these with fix-#8 if I get around to it.
 

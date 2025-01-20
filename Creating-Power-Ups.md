@@ -20,10 +20,10 @@ var player:Bullet
 func _ready():
     var p = get_parent()
     if (p is Bullet):
-      player = p
+        player = p
     else:
-      push_error("This script must be on a child of a Bullet!")
-      queue_free()
+        push_error("This script must be on a child of a Bullet!")
+        queue_free()
 ```
 
 If the power up is loaded onto a node that is not underneath the player, it will destroy itself as soon as possible. In Godot, freeing a node from memory will also free all of its children, so this will also clean up any visual effects or other nodes you've added to the scene when they're not needed anymore.
@@ -38,10 +38,10 @@ var player:Bullet
 func _ready():
     var p = get_parent()
     if (p is Bullet):
-      player = p
+        player = p
     else:
-      push_error("This script must be on a child of a Bullet!")
-      queue_free()
+        push_error("This script must be on a child of a Bullet!")
+        queue_free()
 
     player.state.drag = 0.0
 ```
@@ -64,16 +64,16 @@ var player:Bullet
 func _ready():
     var p = get_parent()
     if (p is Bullet):
-      player = p
+        player = p
     else:
-      push_error("This script must be on a child of a Bullet!")
-      queue_free()
+        push_error("This script must be on a child of a Bullet!")
+        queue_free()
 
     player.state.drag_lock = self
 
 func end_powerup():
     if player.state.drag_lock == self:
-      player.state.drag_lock = null 
+        player.state.drag_lock = null 
     queue_free()
 ```
 
@@ -91,10 +91,10 @@ var player:Bullet
 func _ready():
     var p = get_parent()
     if (p is Bullet):
-      player = p
+        player = p
     else:
-      push_error("This script must be on a child of a Bullet!")
-      queue_free()
+        push_error("This script must be on a child of a Bullet!")
+        queue_free()
 
     player.state.drag_lock = self
 
@@ -102,7 +102,7 @@ func _ready():
 
 func end_powerup():
     if player.state.drag_lock == self:
-      player.state.drag_lock = null 
+        player.state.drag_lock = null 
     queue_free()
 ```
 

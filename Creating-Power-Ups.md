@@ -26,7 +26,52 @@ func _ready():
 
 If the power up is loaded onto a node that is not underneath the player, it will destroy itself as soon as possible. In Godot, freeing a node from memory will also free all of its children, so this will also clean up any visual effects or other nodes you've added to the scene when they're not needed anymore.
 
-After that _ready call, you have access to the player and all of their state via `player.state`.
+After that _ready call, you have access to the player and all of their state via `player.state`. Here is a power up that should make the player immune to obstacles.
+
+```
+var player:Bullet
+
+func _ready():
+  var p = get_parent()
+  if (p is Bullet):
+    player = p
+  else:
+    push_error("This script must be on a child of a Bullet!")
+    queue_free()
+
+  player.state.drag = 0.0
+```
+
+This does not work, however. Since the player updates their drag every physics tick. Unfortunately, we have to modify Scripts/Player/BulletState.gd for this to work.
+
+In BulletState.gd, add a property `var drag_lock = null`, and under `update_drag`, add an if statement to the first line:
+
+` if drag_lock != null: return `
+
+This will prevent the player from modifying their drag while drag_lock is set to true.
+
+Now, our power up script can look like this:
+
+```
+var player:Bullet
+
+func _ready():
+  var p = get_parent()
+  if (p is Bullet):
+    player = p
+  else:
+    push_error("This script must be on a child of a Bullet!")
+    queue_free()
+
+  player.state.drag_lock = self
+
+func end_powerup():
+  if player.state.drag_lock == self:
+    player.state.drag_lock = null 
+  queue_free()
+```
+
+We're basically "borrowing" the drag properties of the player's state. If another power up used player.state.drag_lock, our script would see it's no longer in possession of the lock and so it won't disable it.
 
 # Making the power up go away after a certain period
 
@@ -45,7 +90,14 @@ func _ready():
     push_error("This script must be on a child of a Bullet!")
     queue_free()
   
-  get_tree().create_timer(TIME).timeout.connect(queue_free)
+  player.state.drag_lock = self
+
+  get_tree().create_timer(TIME).timeout.connect(end_powerup)
+
+func end_powerup():
+  if player.state.drag_lock == self:
+    player.state.drag_lock = null 
+  queue_free()
 ```
 
 Now, queue_free is called after 4 seconds from the point that the power up is added to the tree, cleaning up all of the effects.

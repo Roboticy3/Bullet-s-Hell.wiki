@@ -41,7 +41,25 @@ And that's it! This guide isn't going to cover making new materials, which can b
 
 ## Power Ups
 
-To add power ups to a level, go to Scenes/Power Up Trigger and place a scene labeled with the right power up (e.g. speed_boost_trigger.tscn for a speed boost) into the level. From here, you can use the inspector panel and the editor tools to move, scale, rotate, and change the shape of the trigger zone, and you can also enable editable children on the trigger to change its look and contents.
+To add power ups to a level, go to Scenes/Power Up Trigger and place a scene labeled with the right power up (e.g. speed_boost_trigger.tscn for a speed boost) into the level. From here, you can use the inspector panel and the editor tools to move, scale, rotate, and change the shape of the trigger zone, and you can also enable editable children on the trigger to change its look and contents. See the guides on creating power ups and player code for more.
+
+## Structures (as of branch beach_level_asset)
+
+Most people who think they might be getting shot at stay in these weird things called "buildings". Luckily, most buildings are pretty similar to Scenes/Obstacle/structure_example.tscn if you follow a few rules, and then the bullet can navigate it easily.
+
+structure_example has a few different components.
+![Screenshot 2025-01-22 104239](https://github.com/user-attachments/assets/ad86caf8-dfc5-4bd4-9d2b-b50965d2a1c0)
+
+First is the Floor. The Floor has had it's Ordering modified in the inspector panel so that it draws with a priority of -1000. This makes it draw beneath most objects in the game, including the player. Nodes in this part of the tree should be purely visual, though it might also be a nice place to put decorative props that break when the player touches them. It's also convenient to put polygons here that could be under Walls instead, but you wanted them to draw below the player instead of on top.
+
+Next is the InnerWalls. These walls are Obstacles and so the InnerWalls node has the ObstacleViewParent attached. Refer to instructions on Obstacles for modifying these internal walls.
+
+Next is Walls. These walls are not necessarily Obstacles, but the node still has ObstacleViewParent attached. The reason for this is that they respond to a specific channel in the damage model for bullet holes. While they don't necessarily impede the player on their own (we'll address how to change this), the player can still leave a visual mark on them of a bullet hole. To make these walls display the regular damage model, give the individual wall polygons a ShaderMaterial with the DamageTexture shader and set the "channel" property to 0.
+
+Finally is StructureBounds. This area determines what region is considered "inside" the structure and holds the Ceiling polygons. When the player enters this area, it hides itself and all of its children and a bullet hole is drawn, and vice-versa when the player exits. The effect is of the ceiling being removed when the player penetrates the walls. The area can be shaped to match:
+ - The outside of the walls (good for thin walls)
+ - The center of the walls (bullet holes draw halfway "up" the walls in isometric perspective.
+ - Something completely arbitrary (hidden areas like New Super Mario Bros)
 
 ## In conclusion
 
